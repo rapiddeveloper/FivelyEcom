@@ -8,13 +8,27 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* FivelyEcomTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* FivelyEcomTests.m */; };
+		01913CE6538F4BC48CDC8872 /* Rubik-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0A722C6D1907445C90BAD2E5 /* Rubik-SemiBold.ttf */; };
+		05EFD76043F445AD8EEC262E /* Rubik-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F5075A81391F40AF834598BE /* Rubik-ExtraBold.ttf */; };
+		084F03DF6D024DD49AF01C09 /* Rubik-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 31EF3E0D7EFE46C1A28C7795 /* Rubik-Black.ttf */; };
+		09D99F85308E4F6580A400D9 /* Rubik-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4FC26281CDF14E5292CE2AF4 /* Rubik-LightItalic.ttf */; };
 		0C80B921A6F3F58F76C31292 /* libPods-FivelyEcom.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-FivelyEcom.a */; };
+		112AF19C080F4A518DDA0741 /* Rubik-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84E88BDA54B6476A9B6BEE43 /* Rubik-Italic.ttf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		2CA791E64A2248CBBB6BD4FF /* Rubik-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E33CD0FECC8D47799A5D2D26 /* Rubik-Bold.ttf */; };
+		38E2BF5CF1BC47C2AE59D506 /* Rubik-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DC893F2FF86C459BAFCDACAE /* Rubik-MediumItalic.ttf */; };
 		44836016B6F37D300FB57C23 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		562F95ADBB82489EA1D6A605 /* Rubik-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 553F9DA98986477FB3D7E142 /* Rubik-BoldItalic.ttf */; };
 		7699B88040F8A987B510C191 /* libPods-FivelyEcom-FivelyEcomTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-FivelyEcom-FivelyEcomTests.a */; };
+		7AB9AC8DE01D406F985D9B1D /* Rubik-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B65A945180F64C3D991A4272 /* Rubik-Light.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		AEEB8D61F95C4CD7B0383FCD /* Rubik-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CEC01F94C85748C9A6935802 /* Rubik-SemiBoldItalic.ttf */; };
+		C3F4C292CBF04FF79E4391BA /* Rubik-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A98C10675B98476B89F458E7 /* Rubik-Medium.ttf */; };
+		F0B6679D817047D9A43A5ECF /* Rubik-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A9D76D8290324C0288DF5F48 /* Rubik-ExtraBoldItalic.ttf */; };
+		F954926135D44C9BA6DC8FE5 /* Rubik-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C4278CA5344B4DC98C3876D9 /* Rubik-Regular.ttf */; };
+		FFD4691E712F484FA18E18A6 /* Rubik-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7FAA8C4E497A41B4805598DB /* Rubik-BlackItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,6 +45,7 @@
 		00E356EE1AD99517003FC87E /* FivelyEcomTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FivelyEcomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* FivelyEcomTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FivelyEcomTests.m; sourceTree = "<group>"; };
+		0A722C6D1907445C90BAD2E5 /* Rubik-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-SemiBold.ttf"; path = "../assets/fonts/Rubik-SemiBold.ttf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* FivelyEcom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FivelyEcom.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = FivelyEcom/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = FivelyEcom/AppDelegate.mm; sourceTree = "<group>"; };
@@ -39,13 +54,26 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = FivelyEcom/main.m; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = FivelyEcom/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-FivelyEcom-FivelyEcomTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FivelyEcom-FivelyEcomTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		31EF3E0D7EFE46C1A28C7795 /* Rubik-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-Black.ttf"; path = "../assets/fonts/Rubik-Black.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-FivelyEcom.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FivelyEcom.debug.xcconfig"; path = "Target Support Files/Pods-FivelyEcom/Pods-FivelyEcom.debug.xcconfig"; sourceTree = "<group>"; };
+		4FC26281CDF14E5292CE2AF4 /* Rubik-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-LightItalic.ttf"; path = "../assets/fonts/Rubik-LightItalic.ttf"; sourceTree = "<group>"; };
+		553F9DA98986477FB3D7E142 /* Rubik-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-BoldItalic.ttf"; path = "../assets/fonts/Rubik-BoldItalic.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-FivelyEcom.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FivelyEcom.release.xcconfig"; path = "Target Support Files/Pods-FivelyEcom/Pods-FivelyEcom.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-FivelyEcom-FivelyEcomTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FivelyEcom-FivelyEcomTests.debug.xcconfig"; path = "Target Support Files/Pods-FivelyEcom-FivelyEcomTests/Pods-FivelyEcom-FivelyEcomTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-FivelyEcom.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FivelyEcom.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7FAA8C4E497A41B4805598DB /* Rubik-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-BlackItalic.ttf"; path = "../assets/fonts/Rubik-BlackItalic.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = FivelyEcom/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		84E88BDA54B6476A9B6BEE43 /* Rubik-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-Italic.ttf"; path = "../assets/fonts/Rubik-Italic.ttf"; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-FivelyEcom-FivelyEcomTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FivelyEcom-FivelyEcomTests.release.xcconfig"; path = "Target Support Files/Pods-FivelyEcom-FivelyEcomTests/Pods-FivelyEcom-FivelyEcomTests.release.xcconfig"; sourceTree = "<group>"; };
+		A98C10675B98476B89F458E7 /* Rubik-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-Medium.ttf"; path = "../assets/fonts/Rubik-Medium.ttf"; sourceTree = "<group>"; };
+		A9D76D8290324C0288DF5F48 /* Rubik-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-ExtraBoldItalic.ttf"; path = "../assets/fonts/Rubik-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		B65A945180F64C3D991A4272 /* Rubik-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-Light.ttf"; path = "../assets/fonts/Rubik-Light.ttf"; sourceTree = "<group>"; };
+		C4278CA5344B4DC98C3876D9 /* Rubik-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-Regular.ttf"; path = "../assets/fonts/Rubik-Regular.ttf"; sourceTree = "<group>"; };
+		CEC01F94C85748C9A6935802 /* Rubik-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-SemiBoldItalic.ttf"; path = "../assets/fonts/Rubik-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		DC893F2FF86C459BAFCDACAE /* Rubik-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-MediumItalic.ttf"; path = "../assets/fonts/Rubik-MediumItalic.ttf"; sourceTree = "<group>"; };
+		E33CD0FECC8D47799A5D2D26 /* Rubik-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-Bold.ttf"; path = "../assets/fonts/Rubik-Bold.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F5075A81391F40AF834598BE /* Rubik-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Rubik-ExtraBold.ttf"; path = "../assets/fonts/Rubik-ExtraBold.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,6 +153,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				957A13A57EC342C98523F05B /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -138,6 +167,27 @@
 				00E356EE1AD99517003FC87E /* FivelyEcomTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		957A13A57EC342C98523F05B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				31EF3E0D7EFE46C1A28C7795 /* Rubik-Black.ttf */,
+				7FAA8C4E497A41B4805598DB /* Rubik-BlackItalic.ttf */,
+				E33CD0FECC8D47799A5D2D26 /* Rubik-Bold.ttf */,
+				553F9DA98986477FB3D7E142 /* Rubik-BoldItalic.ttf */,
+				F5075A81391F40AF834598BE /* Rubik-ExtraBold.ttf */,
+				A9D76D8290324C0288DF5F48 /* Rubik-ExtraBoldItalic.ttf */,
+				84E88BDA54B6476A9B6BEE43 /* Rubik-Italic.ttf */,
+				B65A945180F64C3D991A4272 /* Rubik-Light.ttf */,
+				4FC26281CDF14E5292CE2AF4 /* Rubik-LightItalic.ttf */,
+				A98C10675B98476B89F458E7 /* Rubik-Medium.ttf */,
+				DC893F2FF86C459BAFCDACAE /* Rubik-MediumItalic.ttf */,
+				C4278CA5344B4DC98C3876D9 /* Rubik-Regular.ttf */,
+				0A722C6D1907445C90BAD2E5 /* Rubik-SemiBold.ttf */,
+				CEC01F94C85748C9A6935802 /* Rubik-SemiBoldItalic.ttf */,
+			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
@@ -247,6 +297,20 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				44836016B6F37D300FB57C23 /* PrivacyInfo.xcprivacy in Resources */,
+				084F03DF6D024DD49AF01C09 /* Rubik-Black.ttf in Resources */,
+				FFD4691E712F484FA18E18A6 /* Rubik-BlackItalic.ttf in Resources */,
+				2CA791E64A2248CBBB6BD4FF /* Rubik-Bold.ttf in Resources */,
+				562F95ADBB82489EA1D6A605 /* Rubik-BoldItalic.ttf in Resources */,
+				05EFD76043F445AD8EEC262E /* Rubik-ExtraBold.ttf in Resources */,
+				F0B6679D817047D9A43A5ECF /* Rubik-ExtraBoldItalic.ttf in Resources */,
+				112AF19C080F4A518DDA0741 /* Rubik-Italic.ttf in Resources */,
+				7AB9AC8DE01D406F985D9B1D /* Rubik-Light.ttf in Resources */,
+				09D99F85308E4F6580A400D9 /* Rubik-LightItalic.ttf in Resources */,
+				C3F4C292CBF04FF79E4391BA /* Rubik-Medium.ttf in Resources */,
+				38E2BF5CF1BC47C2AE59D506 /* Rubik-MediumItalic.ttf in Resources */,
+				F954926135D44C9BA6DC8FE5 /* Rubik-Regular.ttf in Resources */,
+				01913CE6538F4BC48CDC8872 /* Rubik-SemiBold.ttf in Resources */,
+				AEEB8D61F95C4CD7B0383FCD /* Rubik-SemiBoldItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -470,6 +534,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZTB5Y57XSX;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = FivelyEcom/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -483,7 +548,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fivelyEcom;
 				PRODUCT_NAME = FivelyEcom;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -498,6 +563,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZTB5Y57XSX;
 				INFOPLIST_FILE = FivelyEcom/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -510,7 +576,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.fivelyEcom;
 				PRODUCT_NAME = FivelyEcom;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -586,10 +652,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -658,10 +721,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

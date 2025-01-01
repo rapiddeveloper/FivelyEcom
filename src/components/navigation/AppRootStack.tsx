@@ -1,0 +1,134 @@
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import Home from './Home';
+import {FivelyTab, MainTabsParamList} from '../../@types/Navigation';
+import Shop from './Shop';
+import Bag from './Bag';
+import Favorites from './Favorites';
+import Profile from './Profile';
+import {useLinkBuilder, useTheme} from '@react-navigation/native';
+import React, { useContext } from 'react';
+import {Image, ImageSourcePropType, Text, View} from 'react-native';
+import {PlatformPressable} from '@react-navigation/elements';
+import {XStack, YStack} from '../layout/stacks';
+import { useFivelyTheme } from '../../providers/fivelyThemeProvider';
+
+const MainTabs = createBottomTabNavigator<MainTabsParamList>();
+
+function MyTabBar({state, descriptors, navigation}: any) {
+  const {colors} = useTheme();
+   const {buildHref} = useLinkBuilder();
+   const {theme} = useFivelyTheme()
+
+  return (
+    <XStack
+      gap={10}
+      style={{
+        backgroundColor: 'green',
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
+        paddingInline: 26,
+        paddingTop: 8,
+      }}>
+      {state.routes.map((route: any, index: any) => {
+        const {options} = descriptors[route.key];
+        const label =
+          options.tabBarLabel !== undefined
+            ? options.tabBarLabel
+            : options.title !== undefined
+            ? options.title
+            : route.name;
+
+        const isFocused = state.index === index;
+
+        const onPress = () => {
+          const event = navigation.emit({
+            type: 'tabPress',
+            target: route.key,
+            canPreventDefault: true,
+          });
+
+          if (!isFocused && !event.defaultPrevented) {
+            navigation.navigate(route.name, route.params);
+          }
+        };
+
+        const onLongPress = () => {
+          navigation.emit({
+            type: 'tabLongPress',
+            target: route.key,
+          });
+        };
+
+        return (
+          <PlatformPressable
+            key={label}
+            href={buildHref(route.name, route.params)}
+            accessibilityState={isFocused ? {selected: true} : {}}
+            accessibilityLabel={options.tabBarAccessibilityLabel}
+            testID={options.tabBarButtonTestID}
+            onPress={onPress}
+            onLongPress={onLongPress}
+            style={{flex: 1}}>
+            <YStack style={{backgroundColor: theme.colors.sale}} gap={2}>
+              {/* <Image  source={require(imgPathForLabel(label))} style={{width: 30, aspectRatio: 1.0}}/> */}
+              <Image
+                source={imgPathForLabel(label)}
+                style={{width: 30, aspectRatio: 1.0}}
+              />
+
+              <Text
+                style={[{
+                  textAlign: 'center'
+                }, theme.typography.helper, {fontSize: 10} ]}>
+                {label}
+              </Text>
+            </YStack>
+          </PlatformPressable>
+        );
+      })}
+    </XStack>
+  );
+}
+
+const imgPathForLabel = (label: string): ImageSourcePropType => {
+  //let path = "../../assets/Tabbar/icons/heart-icon/inactive.png"
+  let path =  '../../../assets/Tabbar/icons';
+
+  switch (label) {
+    case FivelyTab.Favorites:
+      // iconPath = "/heart-icon/inactive.png"
+      return require(`${path}/heart-icon/inactive.png`);
+
+    case FivelyTab.Bag:
+      return require(`${path}/shopping-bag-icon/inactive.png`);
+
+    case FivelyTab.Home:
+      return require(`${path}/home-icon/inactive.png`);
+
+    case FivelyTab.Profile:
+      return require(`${path}/profile-icon/inactive.png`);
+
+    case FivelyTab.Shop:
+      return require(`${path}/shop-icon/inactive.png`);
+    default:
+      return require(`${path}/shop-icon/inactive.png`);
+  }
+};
+
+function MainTabView(): React.JSX.Element {
+  return (
+    <MainTabs.Navigator
+      initialRouteName="Home"
+      tabBar={props => {
+        return <MyTabBar {...props} />;
+      }}>
+      <MainTabs.Screen name="Home" component={Home} />
+      <MainTabs.Screen name="Shop" component={Shop} />
+      <MainTabs.Screen name="Bag" component={Bag} />
+      <MainTabs.Screen name="Favorites" component={Favorites} />
+      <MainTabs.Screen name="Profile" component={Profile} />
+    </MainTabs.Navigator>
+  );
+}
+
+export default MainTabView;

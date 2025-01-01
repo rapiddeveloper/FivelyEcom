@@ -5,6 +5,7 @@
  * @format
  */
 
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
 import {
@@ -24,6 +25,12 @@ import {
   LearnMoreLinks,
   ReloadInstructions,
 } from 'react-native/Libraries/NewAppScreen';
+import MainTabView from './src/components/navigation/AppRootStack';
+import {NavigationContainer} from '@react-navigation/native';
+import Home from './src/components/navigation/Home';
+import {MyTheme} from './src/theme/fively';
+ import { lightTheme } from './src/theme/lightTheme';
+import { FivelyThemeProvider } from './src/providers/fivelyThemeProvider';
 
 type SectionProps = PropsWithChildren<{
   title: string;
@@ -55,6 +62,8 @@ function Section({children, title}: SectionProps): React.JSX.Element {
   );
 }
 
+const NavigationStack = createNativeStackNavigator();
+
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
@@ -63,12 +72,20 @@ function App(): React.JSX.Element {
   };
 
   return (
-    <SafeAreaView style={backgroundStyle}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
-      />
-      <ScrollView
+    <NavigationContainer theme={MyTheme}>
+      <FivelyThemeProvider theme={lightTheme}>
+        <SafeAreaView style={[backgroundStyle, {flex: 1}]}>
+          <StatusBar
+            barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+            backgroundColor={backgroundStyle.backgroundColor}
+          />
+          <NavigationStack.Navigator screenOptions={{headerShown: false}}>
+            <NavigationStack.Screen
+              name="MainTabView"
+              component={MainTabView}
+            />
+          </NavigationStack.Navigator>
+          {/* <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         style={backgroundStyle}>
         <Header />
@@ -91,8 +108,10 @@ function App(): React.JSX.Element {
           </Section>
           <LearnMoreLinks />
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </ScrollView> */}
+        </SafeAreaView>
+      </FivelyThemeProvider>
+    </NavigationContainer>
   );
 }
 
