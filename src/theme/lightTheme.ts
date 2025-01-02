@@ -26,40 +26,42 @@ import { FivelyTheme } from "../@types/FivelyTheme";
     typography: {
         headline: {
             fontSize: 34,
-            fontFamily: 'Rubik-Bold',
+            fontFamily: 'metropolis.bold',
             // fontWeight: 'bold',
         },
         headline2: {
             fontSize: headline2FontSize,
-            fontFamily: 'Rubik-SemiBold',
+            //fontFamily: 'Rubik-SemiBold',
+            fontFamily: 'metropolis.medium',
+
             lineHeight: Math.round(1.2 * headline2FontSize)
         },
         headline3: {
             fontSize: 10,
-            fontFamily: 'Rubik-SemiBold',
+            fontFamily: 'metropolis.semi-bold',
             lineHeight: 22
         },
         subheads: {
             fontSize: 16,
-            fontFamily: 'Rubik-SemiBold',
+            fontFamily: 'metropolis.semi-bold',
         },
         text: {
             fontSize: 16,
-            fontFamily: 'Rubik-SemiRegular',
+            fontFamily: 'metropolis.regular',
         },
         descriptiveItem: {
             fontSize: 14,
-            fontFamily: 'Rubik-Regular',
+            fontFamily: 'metropolis.regular',
             lineHeight: 20
         },
         description: {
             fontSize: descriptionFontSize,
-            fontFamily: 'Rubik-Regular',
+            fontFamily: 'metropolis.regular',
             lineHeight: Math.round(1.5 * descriptionFontSize)
         },
         helper: {
             fontSize: 11,
-            fontFamily: 'Rubik-Regular',
+            fontFamily: 'metropolis.regular',
             color: '#9B9B9B'
          }
     },
