@@ -37,6 +37,7 @@ const LoginView: React.FC<LoginViewProps> = props => {
     }
     
   }, [draft.password])
+  
   return (
     <YStack gap={10} style={[styles.container, {backgroundColor: theme.colors.background}]} justifyContent='flex-start'>
       {/* <Text style={[theme.typography.headline, {alignSelf: 'flex-start'}]}>Login</Text> */}
@@ -73,7 +74,7 @@ const LoginView: React.FC<LoginViewProps> = props => {
           }}
         />
         
-        <Pressable style={({pressed})=>{
+        <Pressable onPress={()=>props.onForgotPasswordClick()} style={({pressed})=>{
           return ({
             alignSelf: 'flex-end',
             backgroundColor: pressed ? 'rgb(210, 230, 255)' : 'white'

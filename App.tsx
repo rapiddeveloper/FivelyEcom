@@ -34,6 +34,7 @@ import {MyTheme} from './src/theme/fively';
 import { FivelyThemeProvider, useFivelyTheme } from './src/providers/fivelyThemeProvider';
 import Login from './src/views/login';
 import { MainStackParamList } from './src/@types/Navigation';
+import ForgotPassword from './src/views/forgotpassword';
 
 type SectionProps = PropsWithChildren<{
   title: string;
@@ -72,7 +73,7 @@ function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
   const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
+    backgroundColor: isDarkMode ? Colors.darker : theme.colors.background,
   };
 
   return (
@@ -99,6 +100,22 @@ function App(): React.JSX.Element {
                }}
                name="Login"
                component={Login}
+            />
+             <NavigationStack.Screen 
+               options={{
+                headerShown: true,
+                headerLargeTitle: true,
+                headerTitleStyle: {
+                  fontSize: 34,
+                  fontFamily: 'metropolis.bold'
+                },
+                headerStyle: {
+                  backgroundColor: theme.colors.background
+                }
+                //headerLargeStyle
+               }}
+               name="ForgotPassword"
+               component={ForgotPassword}
             />
             {/* <NavigationStack.Screen
               name="MainTabView"

@@ -1,3 +1,5 @@
+import { NativeStackScreenProps } from "@react-navigation/native-stack"
+
 export enum FivelyTab {
     Home = "Home",
     Shop = "Shop", 
@@ -17,4 +19,7 @@ export type MainTabsParamList = {
 export type MainStackParamList = {
     MainTabView: undefined
     Login: undefined
+    ForgotPassword: undefined
 }
+
+export type NavigationStackScreenProps<T extends keyof MainStackParamList> = NativeStackScreenProps<MainStackParamList, T>

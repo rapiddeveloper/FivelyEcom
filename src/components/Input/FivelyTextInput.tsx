@@ -34,6 +34,8 @@ const FivelyTextInput = (props: FivelyTextInputProps): React.JSX.Element => {
 
   return (
     <YStack gap={2} alignItems='flex-start'>
+    
+
     <View
       style={[
         styles.container,
@@ -52,17 +54,18 @@ const FivelyTextInput = (props: FivelyTextInputProps): React.JSX.Element => {
           <TextInput
             secureTextEntry={props.secureTextEntry}
             onChangeText={(text: string) => props.onChangeText(text)}
+           // style={[{flexGrow: 1, height: 36}, theme.typography.descriptiveItem]}
             style={[styles.textInput, theme.typography.descriptiveItem]}
             onBlur={({nativeEvent}) => handleOnBlur(nativeEvent.text)}
             onFocus={e => {
                 handleLabel()
                 props.onFocus?.()
             }}
+            cursorColor={'red'}
             accessibilityHint={`Enter ${props.placeholder}`}
             placeholder={isLabelHidden ? `${props.placeholder}` : ''}
-            placeholderTextColor={theme.colors.gray}
-           // placeholder={isLabelHidden ? `Email` : ''}
-        
+           // placeholderTextColor={theme.colors.gray}
+            placeholderTextColor={'red'}
 
           />
           {
@@ -104,12 +107,15 @@ export default FivelyTextInput;
 
 const styles = StyleSheet.create({
   container: {
-    padding: 20,
-    //backgroundColor: 'green',
+    paddingBlockStart: 20,
+    paddingInline: 20,
+    paddingBlockEnd: 10,
+  //  backgroundColor: 'green',
   },
   textInput: {
     flexGrow: 1,
-    height: 20,
+    height: 40,
+     padding: 0
   },
   icon: {
     width: 19,
