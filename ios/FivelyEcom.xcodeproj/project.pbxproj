@@ -12,16 +12,16 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		44836016B6F37D300FB57C23 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
-		7699B88040F8A987B510C191 /* libPods-FivelyEcom-FivelyEcomTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-FivelyEcom-FivelyEcomTests.a */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		53C1793F100A47E2B865F522 /* metropolis.medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 1BD0A7B9F10C4EAAADA49219 /* metropolis.medium.otf */; };
-		9B27DB80AFC04FCFA4B0A74A /* metropolis.bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = A7D75238A04F451D93B4BE54 /* metropolis.bold.otf */; };
-		776621B6E4244926AB7D4241 /* metropolis.extra-light.otf in Resources */ = {isa = PBXBuildFile; fileRef = BAF561A9E65540608174B8CF /* metropolis.extra-light.otf */; };
-		A2C5CF0FE7E945778C8DD4AF /* metropolis.light.otf in Resources */ = {isa = PBXBuildFile; fileRef = A43553F6D0A949E39D7CFED9 /* metropolis.light.otf */; };
 		1CE6453F6407413097CDE79B /* metropolis.regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 5404DD40F4A348408838B88D /* metropolis.regular.otf */; };
-		9CC746DDF5F54281AEFBE365 /* metropolis.semi-bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = FCE3CE4930A5464FAF493E89 /* metropolis.semi-bold.otf */; };
 		243FB0C0BC044BC28C01AEC3 /* metropolis.thin.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8777DBF76AC349ECA93F2C2E /* metropolis.thin.otf */; };
+		44836016B6F37D300FB57C23 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		53C1793F100A47E2B865F522 /* metropolis.medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 1BD0A7B9F10C4EAAADA49219 /* metropolis.medium.otf */; };
+		7699B88040F8A987B510C191 /* libPods-FivelyEcom-FivelyEcomTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-FivelyEcom-FivelyEcomTests.a */; };
+		776621B6E4244926AB7D4241 /* metropolis.extra-light.otf in Resources */ = {isa = PBXBuildFile; fileRef = BAF561A9E65540608174B8CF /* metropolis.extra-light.otf */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		9B27DB80AFC04FCFA4B0A74A /* metropolis.bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = A7D75238A04F451D93B4BE54 /* metropolis.bold.otf */; };
+		9CC746DDF5F54281AEFBE365 /* metropolis.semi-bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = FCE3CE4930A5464FAF493E89 /* metropolis.semi-bold.otf */; };
+		A2C5CF0FE7E945778C8DD4AF /* metropolis.light.otf in Resources */ = {isa = PBXBuildFile; fileRef = A43553F6D0A949E39D7CFED9 /* metropolis.light.otf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,20 +46,20 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = FivelyEcom/main.m; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = FivelyEcom/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-FivelyEcom-FivelyEcomTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FivelyEcom-FivelyEcomTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1BD0A7B9F10C4EAAADA49219 /* metropolis.medium.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = metropolis.medium.otf; path = ../assets/fonts/metropolis.medium.otf; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-FivelyEcom.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FivelyEcom.debug.xcconfig"; path = "Target Support Files/Pods-FivelyEcom/Pods-FivelyEcom.debug.xcconfig"; sourceTree = "<group>"; };
+		5404DD40F4A348408838B88D /* metropolis.regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = metropolis.regular.otf; path = ../assets/fonts/metropolis.regular.otf; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-FivelyEcom.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FivelyEcom.release.xcconfig"; path = "Target Support Files/Pods-FivelyEcom/Pods-FivelyEcom.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-FivelyEcom-FivelyEcomTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FivelyEcom-FivelyEcomTests.debug.xcconfig"; path = "Target Support Files/Pods-FivelyEcom-FivelyEcomTests/Pods-FivelyEcom-FivelyEcomTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-FivelyEcom.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FivelyEcom.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = FivelyEcom/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8777DBF76AC349ECA93F2C2E /* metropolis.thin.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = metropolis.thin.otf; path = ../assets/fonts/metropolis.thin.otf; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-FivelyEcom-FivelyEcomTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FivelyEcom-FivelyEcomTests.release.xcconfig"; path = "Target Support Files/Pods-FivelyEcom-FivelyEcomTests/Pods-FivelyEcom-FivelyEcomTests.release.xcconfig"; sourceTree = "<group>"; };
+		A43553F6D0A949E39D7CFED9 /* metropolis.light.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = metropolis.light.otf; path = ../assets/fonts/metropolis.light.otf; sourceTree = "<group>"; };
+		A7D75238A04F451D93B4BE54 /* metropolis.bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = metropolis.bold.otf; path = ../assets/fonts/metropolis.bold.otf; sourceTree = "<group>"; };
+		BAF561A9E65540608174B8CF /* metropolis.extra-light.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "metropolis.extra-light.otf"; path = "../assets/fonts/metropolis.extra-light.otf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		1BD0A7B9F10C4EAAADA49219 /* metropolis.medium.otf */ = {isa = PBXFileReference; name = "metropolis.medium.otf"; path = "../assets/fonts/metropolis.medium.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A7D75238A04F451D93B4BE54 /* metropolis.bold.otf */ = {isa = PBXFileReference; name = "metropolis.bold.otf"; path = "../assets/fonts/metropolis.bold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		BAF561A9E65540608174B8CF /* metropolis.extra-light.otf */ = {isa = PBXFileReference; name = "metropolis.extra-light.otf"; path = "../assets/fonts/metropolis.extra-light.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A43553F6D0A949E39D7CFED9 /* metropolis.light.otf */ = {isa = PBXFileReference; name = "metropolis.light.otf"; path = "../assets/fonts/metropolis.light.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		5404DD40F4A348408838B88D /* metropolis.regular.otf */ = {isa = PBXFileReference; name = "metropolis.regular.otf"; path = "../assets/fonts/metropolis.regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		FCE3CE4930A5464FAF493E89 /* metropolis.semi-bold.otf */ = {isa = PBXFileReference; name = "metropolis.semi-bold.otf"; path = "../assets/fonts/metropolis.semi-bold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		8777DBF76AC349ECA93F2C2E /* metropolis.thin.otf */ = {isa = PBXFileReference; name = "metropolis.thin.otf"; path = "../assets/fonts/metropolis.thin.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		FCE3CE4930A5464FAF493E89 /* metropolis.semi-bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "metropolis.semi-bold.otf"; path = "../assets/fonts/metropolis.semi-bold.otf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -624,7 +624,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -693,7 +696,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

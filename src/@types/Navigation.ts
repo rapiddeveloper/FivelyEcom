@@ -13,3 +13,8 @@ export type MainTabsParamList = {
     Profile: undefined
 
 }
+
+export type MainStackParamList = {
+    MainTabView: undefined
+    Login: undefined
+}

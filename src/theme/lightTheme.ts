@@ -8,7 +8,7 @@ import { FivelyTheme } from "../@types/FivelyTheme";
  export const lightTheme: FivelyTheme = {
     colors: {
         primary: '#6200ee',
-        background: '#ffffff',
+        background: '#F9F9F9',
         text: '#000000',
         border: '#cccccc',
         black: "#222222",
@@ -27,41 +27,48 @@ import { FivelyTheme } from "../@types/FivelyTheme";
         headline: {
             fontSize: 34,
             fontFamily: 'metropolis.bold',
-            // fontWeight: 'bold',
+             fontWeight: 'bold',
         },
         headline2: {
             fontSize: headline2FontSize,
             //fontFamily: 'Rubik-SemiBold',
             fontFamily: 'metropolis.medium',
-
+            fontWeight: '500',
             lineHeight: Math.round(1.2 * headline2FontSize)
         },
         headline3: {
             fontSize: 10,
             fontFamily: 'metropolis.semi-bold',
+            fontWeight: '600',
             lineHeight: 22
         },
         subheads: {
             fontSize: 16,
             fontFamily: 'metropolis.semi-bold',
+            fontWeight: '600',
         },
         text: {
             fontSize: 16,
             fontFamily: 'metropolis.regular',
+            fontWeight: '400',
+
         },
         descriptiveItem: {
             fontSize: 14,
             fontFamily: 'metropolis.regular',
+            fontWeight: '400',
             lineHeight: 20
         },
         description: {
             fontSize: descriptionFontSize,
             fontFamily: 'metropolis.regular',
+            fontWeight: '400',
             lineHeight: Math.round(1.5 * descriptionFontSize)
         },
         helper: {
             fontSize: 11,
             fontFamily: 'metropolis.regular',
+            fontWeight: '400',
             color: '#9B9B9B'
          }
     },

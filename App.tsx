@@ -5,6 +5,7 @@
  * @format
  */
 
+import './gesture-handler';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import React from 'react';
 import type {PropsWithChildren} from 'react';
@@ -30,7 +31,9 @@ import {NavigationContainer} from '@react-navigation/native';
 import Home from './src/components/navigation/Home';
 import {MyTheme} from './src/theme/fively';
  import { lightTheme } from './src/theme/lightTheme';
-import { FivelyThemeProvider } from './src/providers/fivelyThemeProvider';
+import { FivelyThemeProvider, useFivelyTheme } from './src/providers/fivelyThemeProvider';
+import Login from './src/views/login';
+import { MainStackParamList } from './src/@types/Navigation';
 
 type SectionProps = PropsWithChildren<{
   title: string;
@@ -62,9 +65,10 @@ function Section({children, title}: SectionProps): React.JSX.Element {
   );
 }
 
-const NavigationStack = createNativeStackNavigator();
+const NavigationStack = createNativeStackNavigator<MainStackParamList>();
 
 function App(): React.JSX.Element {
+  const {theme} = useFivelyTheme()
   const isDarkMode = useColorScheme() === 'dark';
 
   const backgroundStyle = {
@@ -79,11 +83,28 @@ function App(): React.JSX.Element {
             barStyle={isDarkMode ? 'light-content' : 'dark-content'}
             backgroundColor={backgroundStyle.backgroundColor}
           />
-          <NavigationStack.Navigator screenOptions={{headerShown: false}}>
-            <NavigationStack.Screen
+          <NavigationStack.Navigator initialRouteName='Login' screenOptions={{headerShown: false}}>
+          <NavigationStack.Screen 
+               options={{
+                headerShown: true,
+                headerLargeTitle: true,
+                headerTitleStyle: {
+                  fontSize: 34,
+                  fontFamily: 'metropolis.bold'
+                },
+                headerStyle: {
+                  backgroundColor: theme.colors.background
+                }
+                //headerLargeStyle
+               }}
+               name="Login"
+               component={Login}
+            />
+            {/* <NavigationStack.Screen
               name="MainTabView"
               component={MainTabView}
-            />
+            /> */}
+           
           </NavigationStack.Navigator>
           {/* <ScrollView
         contentInsetAdjustmentBehavior="automatic"
