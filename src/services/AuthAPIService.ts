@@ -105,7 +105,7 @@ export class AuthAPIService extends HTTPClient {
     }
 
    // async getUserProfile(userId: string, apiKey: string, accessToken: string, refreshToken: string) {
-      async getUserProfile(authenticationController: AuthenticationController, userId: string): Promise<[UserProfile | null, RequestError | null]> {
+      async getUserProfile(authenticationController: AuthenticationController): Promise<[UserProfile | null, RequestError | null]> {
         // define endpoint url
         const profileURL = new URL(`${APIConstants.supabaseAPIBaseURL}/rest/v1/profile`);
         
@@ -120,7 +120,7 @@ export class AuthAPIService extends HTTPClient {
         // setup param
         const params: {[key: string]: string} = {
             "select": "*",
-            "id": `eq.${userId}`
+            "id": `eq.${credentials.userId}`
          }
 
          const requestConfig: RequestConfig = {

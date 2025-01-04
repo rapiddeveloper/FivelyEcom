@@ -1,0 +1,36 @@
+// Generated with util/create-view.js
+import React, { useEffect } from 'react';
+
+import { HomeProps } from './Home.types';
+import HomeView from './Home.view';
+import { useProductStore } from '../../stores/ProductsStore';
+import { useShallow } from 'zustand/shallow';
+
+const Home: React.FC<HomeProps> = (props) => {
+
+  const {products, loadProducts} = useProductStore(useShallow((store)=>({
+    products: store.products,
+    loadProducts: store.loadProducts
+  })))
+
+ 
+  useEffect(()=>{
+      loadHomeProducts()
+  }, [])
+
+  const loadHomeProducts = async () => {
+      try {
+        await loadProducts()
+      } catch (error) {
+         console.log(error)
+      }
+  }
+
+  console.log(products)
+
+  return (
+        <HomeView />
+  )
+};
+
+export default Home;

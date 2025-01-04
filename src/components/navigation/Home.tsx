@@ -1,22 +1,16 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {Text} from 'react-native';
 import {useFivelyTheme} from '../../providers/fivelyThemeProvider';
+import Home from '../../views/home';
 
-const HomeStack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator();
 
-function HomeMain() {
-  const {theme} = useFivelyTheme();
+function HomeStack(): React.JSX.Element {
   return (
-    <Text style={theme.typography.headline2}>Home Main</Text>
+    <Stack.Navigator>
+      <Stack.Screen name="Home" component={Home} />
+    </Stack.Navigator>
   );
 }
 
-function Home(): React.JSX.Element {
-  return (
-    <HomeStack.Navigator>
-      <HomeStack.Screen name="HomeMain" component={HomeMain} />
-    </HomeStack.Navigator>
-  );
-}
-
-export default Home;
+export default HomeStack;

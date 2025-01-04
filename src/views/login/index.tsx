@@ -26,7 +26,7 @@ const Login: React.FC<LoginProps> = props => {
      if (loginAbortControllerRef.current === undefined) {return}
     try {
       await login(loginCredentials, loginAbortControllerRef.current)
-      navigation.navigate('MainTabView')
+     // navigation.navigate('MainTabView')
     } catch (error) {
        console.log(error)
     }

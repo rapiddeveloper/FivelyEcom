@@ -1,23 +1,23 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import Home from './Home';
+import HomeStack from './Home';
 import {FivelyTab, MainTabsParamList} from '../../@types/Navigation';
 import Shop from './Shop';
 import Bag from './Bag';
 import Favorites from './Favorites';
 import Profile from './Profile';
 import {useLinkBuilder, useTheme} from '@react-navigation/native';
-import React, { useContext } from 'react';
+import React, {useContext} from 'react';
 import {Image, ImageSourcePropType, Text, View} from 'react-native';
 import {PlatformPressable} from '@react-navigation/elements';
 import {XStack, YStack} from '../layout/stacks';
-import { useFivelyTheme } from '../../providers/fivelyThemeProvider';
+import {useFivelyTheme} from '../../providers/fivelyThemeProvider';
 
 const MainTabs = createBottomTabNavigator<MainTabsParamList>();
 
 function MyTabBar({state, descriptors, navigation}: any) {
   const {colors} = useTheme();
-   const {buildHref} = useLinkBuilder();
-   const {theme} = useFivelyTheme()
+  const {buildHref} = useLinkBuilder();
+  const {theme} = useFivelyTheme();
 
   return (
     <XStack
@@ -77,9 +77,13 @@ function MyTabBar({state, descriptors, navigation}: any) {
               />
 
               <Text
-                style={[{
-                  textAlign: 'center'
-                }, theme.typography.helper, {fontSize: 10} ]}>
+                style={[
+                  {
+                    textAlign: 'center',
+                  },
+                  theme.typography.helper,
+                  {fontSize: 10},
+                ]}>
                 {label}
               </Text>
             </YStack>
@@ -92,7 +96,7 @@ function MyTabBar({state, descriptors, navigation}: any) {
 
 const imgPathForLabel = (label: string): ImageSourcePropType => {
   //let path = "../../assets/Tabbar/icons/heart-icon/inactive.png"
-  let path =  '../../../assets/Tabbar/icons';
+  let path = '../../../assets/Tabbar/icons';
 
   switch (label) {
     case FivelyTab.Favorites:
@@ -118,11 +122,14 @@ const imgPathForLabel = (label: string): ImageSourcePropType => {
 function MainTabView(): React.JSX.Element {
   return (
     <MainTabs.Navigator
-      initialRouteName="Home"
+      screenOptions={{
+        headerShown: false
+      }}
+      initialRouteName="HomeStack"
       tabBar={props => {
         return <MyTabBar {...props} />;
       }}>
-      <MainTabs.Screen name="Home" component={Home} />
+      <MainTabs.Screen name="HomeStack" component={HomeStack} />
       <MainTabs.Screen name="Shop" component={Shop} />
       <MainTabs.Screen name="Bag" component={Bag} />
       <MainTabs.Screen name="Favorites" component={Favorites} />

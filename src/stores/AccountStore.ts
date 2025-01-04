@@ -2,12 +2,18 @@ import {create, createStore} from 'zustand';
 import authAPIService from '../services/AuthAPIService';
 import {RequestError} from '../lib/network/RequestError';
 import authenticationController from '../lib/authentication/AuthenticationController';
+import { AccountType, UserProfile } from '../@types/UserProfile';
+import appDataStorage, { PersistentStore, StorageKeys } from './PersistentStore';
 
 interface AccountStore {
+  profile: UserProfile | null
+ // isSignedIn: boolean
   loginUser: (
     loginCredentials: Credentials,
     loginAbortController: AbortController,
   ) => Promise<void>;
+  loadProfile: () => Promise<void>
+   updateUserProfile: (profile: UserProfile)=> void
   validateCredentials: (credentials: Credentials) => boolean;
   validateEmail: (email: string) => boolean;
   validatePassword: (password: string) => boolean;
@@ -21,6 +27,25 @@ export const passwordHelperText =
   'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number. Can contain special case Characters';
 
 export const useAccountStore = create<AccountStore>((set, get) => ({
+  profile: null,
+//   isSignedIn: (()=>{
+//      const {profile} = get()
+//      return profile !== null
+//   })(),
+   
+  loadProfile: async () => {
+    
+     const profileStr = appDataStorage.getString(StorageKeys.profile)
+
+     if (profileStr === undefined) {
+        return
+     } 
+
+     set({profile: JSON.parse(profileStr)})
+
+     
+    
+  },
   loginUser: async (
     loginCredentials: Credentials,
     loginAbortController: AbortController,
@@ -38,6 +63,17 @@ export const useAccountStore = create<AccountStore>((set, get) => ({
       throw RequestError.unexpected;
     }
 
+    const [profile, profileError] = await authAPIService.getUserProfile(authenticationController)
+
+    if (profileError) {
+       throw profileError;
+     }
+ 
+     if (profile === null) {
+       throw RequestError.unexpected;
+     }
+
+
    try {
     await authenticationController.saveCredentials({
         email: loginCredentials.email,
@@ -46,12 +82,22 @@ export const useAccountStore = create<AccountStore>((set, get) => ({
         refreshToken: authUser.refresh_token,
         accessToken: authUser.access_token,
       });
+
+      appDataStorage.set(StorageKeys.profile, JSON.stringify(profile))
+   set({profile})
+
+    //  get().updateUserProfile(profile)
    } catch (error) {
+      // send analytics to backend instead in productionr
       throw error
    }
+
+   
    
   },
-
+  updateUserProfile:  (profile: UserProfile) => {
+    appDataStorage.set(StorageKeys.profile, JSON.stringify(profile))
+  },
   validateCredentials: (credentials: Credentials): boolean => {
     return true;
   },

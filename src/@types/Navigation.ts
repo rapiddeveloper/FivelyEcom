@@ -8,7 +8,7 @@ export enum FivelyTab {
     Profile = "Profile"
 }
 export type MainTabsParamList = {
-    Home: undefined,
+    HomeStack: undefined,
     Shop: undefined,
     Bag: undefined,
     Favorites: undefined,

@@ -7,7 +7,7 @@
 
 import './gesture-handler';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import React from 'react';
+import React, {useEffect} from 'react';
 import type {PropsWithChildren} from 'react';
 import {
   SafeAreaView,
@@ -28,13 +28,18 @@ import {
 } from 'react-native/Libraries/NewAppScreen';
 import MainTabView from './src/components/navigation/AppRootStack';
 import {NavigationContainer} from '@react-navigation/native';
-import Home from './src/components/navigation/Home';
+import HomeStack from './src/components/navigation/Home';
 import {MyTheme} from './src/theme/fively';
- import { lightTheme } from './src/theme/lightTheme';
-import { FivelyThemeProvider, useFivelyTheme } from './src/providers/fivelyThemeProvider';
+import {lightTheme} from './src/theme/lightTheme';
+import {
+  FivelyThemeProvider,
+  useFivelyTheme,
+} from './src/providers/fivelyThemeProvider';
 import Login from './src/views/login';
-import { MainStackParamList } from './src/@types/Navigation';
+import {MainStackParamList} from './src/@types/Navigation';
 import ForgotPassword from './src/views/forgotpassword';
+import { useAccountStore } from './src/stores/AccountStore';
+import { useShallow } from 'zustand/shallow';
 
 type SectionProps = PropsWithChildren<{
   title: string;
@@ -69,12 +74,30 @@ function Section({children, title}: SectionProps): React.JSX.Element {
 const NavigationStack = createNativeStackNavigator<MainStackParamList>();
 
 function App(): React.JSX.Element {
-  const {theme} = useFivelyTheme()
+  const {theme} = useFivelyTheme();
   const isDarkMode = useColorScheme() === 'dark';
+
+  const {profile, loadProfile} = useAccountStore(useShallow((store)=>({
+    loadProfile: store.loadProfile,
+    profile: store.profile
+   // isSignedIn: store.isSignedIn
+  })))
+
+  const isSignedIn = (()=>{
+    return profile !== null
+  })()
 
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.darker : theme.colors.background,
   };
+
+  useEffect(() => {
+    (async ()=>{
+       loadProfile()
+    })()
+  }, []);
+
+  console.log(profile)
 
   return (
     <NavigationContainer theme={MyTheme}>
@@ -84,44 +107,48 @@ function App(): React.JSX.Element {
             barStyle={isDarkMode ? 'light-content' : 'dark-content'}
             backgroundColor={backgroundStyle.backgroundColor}
           />
-          <NavigationStack.Navigator initialRouteName='Login' screenOptions={{headerShown: false}}>
-          <NavigationStack.Screen 
-               options={{
-                headerShown: true,
-                headerLargeTitle: true,
-                headerTitleStyle: {
-                  fontSize: 34,
-                  fontFamily: 'metropolis.bold'
-                },
-                headerStyle: {
-                  backgroundColor: theme.colors.background
-                }
-                //headerLargeStyle
-               }}
-               name="Login"
-               component={Login}
-            />
-             <NavigationStack.Screen 
-               options={{
-                headerShown: true,
-                headerLargeTitle: true,
-                headerTitleStyle: {
-                  fontSize: 34,
-                  fontFamily: 'metropolis.bold'
-                },
-                headerStyle: {
-                  backgroundColor: theme.colors.background
-                }
-                //headerLargeStyle
-               }}
-               name="ForgotPassword"
-               component={ForgotPassword}
-            />
-            <NavigationStack.Screen
-              name="MainTabView"
-              component={MainTabView}
-            />
-           
+          <NavigationStack.Navigator
+            initialRouteName="Login"
+            screenOptions={{headerShown: false}}>
+            {isSignedIn ? (
+              <NavigationStack.Screen
+                name="MainTabView"
+                component={MainTabView}
+              />
+            ) : (
+              <>
+                <NavigationStack.Screen
+                  options={{
+                    headerShown: true,
+                    headerLargeTitle: true,
+                    headerTitleStyle: {
+                      fontSize: 34,
+                      fontFamily: 'metropolis.bold',
+                    },
+                    headerStyle: {
+                      backgroundColor: theme.colors.background,
+                    },
+                  }}
+                  name="Login"
+                  component={Login}
+                />
+                <NavigationStack.Screen
+                  options={{
+                    headerShown: true,
+                    headerLargeTitle: true,
+                    headerTitleStyle: {
+                      fontSize: 34,
+                      fontFamily: 'metropolis.bold',
+                    },
+                    headerStyle: {
+                      backgroundColor: theme.colors.background,
+                    },
+                  }}
+                  name="ForgotPassword"
+                  component={ForgotPassword}
+                />
+              </>
+            )}
           </NavigationStack.Navigator>
           {/* <ScrollView
         contentInsetAdjustmentBehavior="automatic"
