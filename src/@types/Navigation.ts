@@ -22,4 +22,5 @@ export type MainStackParamList = {
     ForgotPassword: undefined
 }
 
+//export type NavigationStackScreenProps<T extends keyof MainStackParamList> = NativeStackScreenProps<MainStackParamList, T>
 export type NavigationStackScreenProps<T extends keyof MainStackParamList> = NativeStackScreenProps<MainStackParamList, T>

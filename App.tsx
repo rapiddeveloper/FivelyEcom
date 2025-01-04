@@ -117,10 +117,10 @@ function App(): React.JSX.Element {
                name="ForgotPassword"
                component={ForgotPassword}
             />
-            {/* <NavigationStack.Screen
+            <NavigationStack.Screen
               name="MainTabView"
               component={MainTabView}
-            /> */}
+            />
            
           </NavigationStack.Navigator>
           {/* <ScrollView

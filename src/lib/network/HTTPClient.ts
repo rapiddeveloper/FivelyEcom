@@ -4,9 +4,9 @@ import camelcaseKeys from 'camelcase-keys';
   import { KeyConversionStrategy } from './RequestMethod';
 import snakecaseKeys from 'snakecase-keys';
 import { RequestError } from './RequestError';
-import { Result, ResultType } from '../@types/Result';
-import { RequestConfig } from '../@types/RequestConfig';
-import { DataObj } from '../@types/Misc';
+import { Result, ResultType } from '../../@types/Result';
+import { RequestConfig } from '../../@types/RequestConfig';
+import { DataObj } from '../../@types/Misc';
 
 
 class HTTPClient {
