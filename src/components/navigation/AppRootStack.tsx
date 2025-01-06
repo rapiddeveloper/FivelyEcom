@@ -126,9 +126,10 @@ function MainTabView(): React.JSX.Element {
         headerShown: false
       }}
       initialRouteName="HomeStack"
-      tabBar={props => {
-        return <MyTabBar {...props} />;
-      }}>
+      // tabBar={props => {
+      //   return <MyTabBar {...props} />;
+      // }}
+      >
       <MainTabs.Screen name="HomeStack" component={HomeStack} />
       <MainTabs.Screen name="Shop" component={Shop} />
       <MainTabs.Screen name="Bag" component={Bag} />

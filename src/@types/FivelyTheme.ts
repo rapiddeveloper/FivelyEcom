@@ -21,6 +21,7 @@ export type FivelyTheme = {
     large: number;
   };
   typography: {
+    largeHeadline: StyleProp<TextStyle> 
     headline: StyleProp<TextStyle> 
     headline2: StyleProp<TextStyle> 
     headline3: StyleProp<TextStyle> 

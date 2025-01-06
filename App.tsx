@@ -102,13 +102,14 @@ function App(): React.JSX.Element {
   return (
     <NavigationContainer theme={MyTheme}>
       <FivelyThemeProvider theme={lightTheme}>
-        <SafeAreaView style={[backgroundStyle, {flex: 1}]}>
+        <SafeAreaView style={[backgroundStyle, {flex: 1}]} >
           <StatusBar
             barStyle={isDarkMode ? 'light-content' : 'dark-content'}
             backgroundColor={backgroundStyle.backgroundColor}
           />
+
           <NavigationStack.Navigator
-            initialRouteName="Login"
+            initialRouteName={isSignedIn ? "MainTabView" : "Login"}
             screenOptions={{headerShown: false}}>
             {isSignedIn ? (
               <NavigationStack.Screen

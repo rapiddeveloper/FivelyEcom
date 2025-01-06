@@ -8,6 +8,7 @@ import {XStack, YStack} from '../../components/layout/stacks';
 import FivelyTextInput from '../../components/Input/FivelyTextInput';
 import { useFivelyTheme } from '../../providers/fivelyThemeProvider';
 import { emailHelperText, passwordHelperText } from '../../stores/AccountStore';
+import FivelyButton from '../../components/Input/FivelyButton';
 
 const LoginView: React.FC<LoginViewProps> = props => {
 
@@ -90,7 +91,20 @@ const LoginView: React.FC<LoginViewProps> = props => {
         </Pressable>
        
       </YStack>
-       <Pressable  style={({ pressed }) => [styles.button, {backgroundColor: theme.colors.sale, width: "100%", boxShadow: boxShadowValue}, pressed && styles.pressed]} onPress={() => {
+       <FivelyButton style={{width: "100%", boxShadow: boxShadowValue}} action={()=>{
+           const isValid = props.validatePassword(draft.password)
+           const isEmailValid = props.validateEmail(draft.email)
+  
+            if (isValid && isEmailValid) {
+             props.onSubmit(draft)
+            } 
+            
+           setIsInvalidEmail(!isEmailValid)
+           setIsInvalidPassword(!isValid)
+       }}>
+           <Text style={[theme.typography.descriptiveItem, {color: theme.colors.white}]}>LOGIN</Text>
+       </FivelyButton>
+       {/* <Pressable  style={({ pressed }) => [styles.button, {backgroundColor: theme.colors.sale, width: "100%", boxShadow: boxShadowValue}, pressed && styles.pressed]} onPress={() => {
          const isValid = props.validatePassword(draft.password)
          const isEmailValid = props.validateEmail(draft.email)
 
@@ -103,7 +117,7 @@ const LoginView: React.FC<LoginViewProps> = props => {
          
        }}>
             <Text style={[theme.typography.descriptiveItem, {color: theme.colors.white}]}>LOGIN</Text>
-        </Pressable>
+        </Pressable> */}
      </YStack>
   );
 };
