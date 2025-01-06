@@ -23,11 +23,13 @@ function MyTabBar({state, descriptors, navigation}: any) {
     <XStack
       gap={10}
       style={{
-        backgroundColor: 'green',
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
+       backgroundColor: 'green',
+      borderTopLeftRadius: 20,
+      borderTopRightRadius: 20,
         paddingInline: 26,
         paddingTop: 8,
+        position: 'absolute',
+        bottom: 0
       }}>
       {state.routes.map((route: any, index: any) => {
         const {options} = descriptors[route.key];
@@ -121,14 +123,22 @@ const imgPathForLabel = (label: string): ImageSourcePropType => {
 
 function MainTabView(): React.JSX.Element {
   return (
-    <MainTabs.Navigator
+    // <View style={{flex: 1, backgroundColor: 'transparent', borderTopRightRadius: 20}}>
+        <MainTabs.Navigator
+      
       screenOptions={{
-        headerShown: false
+        headerShown: false,
+        tabBarStyle: {
+          borderTopRightRadius: 50,
+          borderTopLeftRadius: 50,
+          backgroundColor: 'yellow',
+          position: 'absolute'
+        }
       }}
       initialRouteName="HomeStack"
-      // tabBar={props => {
-      //   return <MyTabBar {...props} />;
-      // }}
+      tabBar={props => {
+        return <MyTabBar {...props} />
+      }}
       >
       <MainTabs.Screen name="HomeStack" component={HomeStack} />
       <MainTabs.Screen name="Shop" component={Shop} />
@@ -136,6 +146,8 @@ function MainTabView(): React.JSX.Element {
       <MainTabs.Screen name="Favorites" component={Favorites} />
       <MainTabs.Screen name="Profile" component={Profile} />
     </MainTabs.Navigator>
+    // </View>
+   
   );
 }
 

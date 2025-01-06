@@ -14,24 +14,26 @@ import {
 import {HomeViewProps} from './Home.types';
 import styles from './Home.styles';
 import {YStack} from '../../components/layout/stacks';
-import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
-import { useFivelyTheme } from '../../providers/fivelyThemeProvider';
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+import {useFivelyTheme} from '../../providers/fivelyThemeProvider';
 import FivelyButton from '../../components/Input/FivelyButton';
+import ProductCard from '../../components/display/ProductCard';
 
 //import homeImg from '../../../assets/images/home-img.png'
 
-const statusBarHeight = ((): number=>{
-
-  return Platform.OS === 'ios' ? 20 : StatusBar.currentHeight ?? 0
-
-})()
+const statusBarHeight = ((): number => {
+  return Platform.OS === 'ios' ? 20 : StatusBar.currentHeight ?? 0;
+})();
 
 const HomeView: React.FC<HomeViewProps> = props => {
-
-  const {theme} = useFivelyTheme()
-  const { height } = Dimensions.get('window');
-  const bannerHeight = height * 0.66
-   /*
+  const {theme} = useFivelyTheme();
+  const {height} = Dimensions.get('window');
+  const bannerHeight = height * 0.66;
+  /*
   const demo = (()=>{
 
     return (
@@ -71,55 +73,55 @@ const HomeView: React.FC<HomeViewProps> = props => {
 
   })()*/
 
- 
-  return (
-    
-  
-      <SafeAreaProvider>
-       <StatusBar
-        translucent
-        backgroundColor="transparent"
-       // barStyle="light-content"
-      />
-          <SafeAreaView
-        style={{
-          flex: 1,
-          backgroundColor: 'yellow',
-          width: '100%',
-         }}
-       >
-        <ScrollView  style={{backgroundColor: 'blue'}}>
-          <YStack gap={10} style={{height: "100%"}} justifyContent="flex-start">
-           
-           
-            <ImageBackground
+  const banner = (()=>{
+      return (
+        <ImageBackground
               resizeMode="cover"
-             style={{height: bannerHeight, width: '100%', justifyContent: 'flex-end'}}
+              style={[styles.banner, {height: bannerHeight}]}
               source={require('../../../assets/images/home-img.png')}>
               <YStack
                 gap={18}
-                alignItems='flex-start'
-                style={{
-                 // backgroundColor: 'blue',
-                  width: 190,
-                   marginLeft: 16,
-                   marginBottom: 32,
-                  alignSelf: 'flex-start'
-              
-                }}>
-                <Text style={[theme.typography.largeHeadline, {color: theme.colors.white}]}>Fashion Sale</Text>
-                 <FivelyButton style={{width: "84%", height: 36}} action={()=>{}}>
-                   <Text style={[theme.typography.descriptiveItem, {color: theme.colors.white} ]}>CHECK</Text>
+                alignItems="flex-start"
+                style={styles.bannerTitleContainer}>
+                <Text
+                  style={[
+                    theme.typography.largeHeadline,
+                    {color: theme.colors.white},
+                  ]}>
+                  Fashion Sale
+                </Text>
+                <FivelyButton
+                  style={{width: '84%', height: 36}}
+                  action={() => {}}>
+                  <Text
+                    style={[
+                      theme.typography.descriptiveItem,
+                      {color: theme.colors.white},
+                    ]}>
+                    CHECK
+                  </Text>
                 </FivelyButton>
               </YStack>
             </ImageBackground>
-             
-        
+      )
+  })()
+
+  return (
+    <SafeAreaProvider>
+      <StatusBar
+        translucent
+        backgroundColor={Platform.OS === 'android' ? "transparent" : undefined}
+         barStyle={Platform.OS === 'android' ? "light-content" : 'default'}
+      />
+      <SafeAreaView style={styles.container} edges={[]}>
+        <ScrollView style={{backgroundColor: 'blue'}}>
+          <YStack gap={10} style={{height: '100%'}} justifyContent="flex-start">
+            {banner}
+            <ProductCard />
           </YStack>
-         
         </ScrollView>
-        </SafeAreaView>
-      </SafeAreaProvider>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 };
 
