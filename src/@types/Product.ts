@@ -1,6 +1,82 @@
 import { AuthUser } from "./User";
 
- 
+export type Product = {
+  createdAt:      string;
+  title:          string;
+  stockQuantity:  number;
+  sellingPrice:   number;
+  wholesaleCost:  number;
+  description:    string;
+  notes:          string;
+  lastupdated:    string;
+  retailPrice:    number;
+  avgRating:      number | null;
+  inventoryID:    string;
+  tagID:          null;
+  categoryID:     string;
+  subcategoryID:  string;
+  colors:         Colors;
+  sizes:          Sizes;
+  photos:         ProductPhotos;
+  accessories:    Accessories;
+  productID:      string;
+  isPublished:    boolean;
+  reviewCount:    number;
+  fts:            string;
+  productDetails: ProductDetail[];
+}
+
+export interface Accessories {
+  accessory1: string;
+}
+
+export interface Colors {
+  color1: string;
+}
+
+export interface ProductPhotos {
+  photo1: Photo;
+  photo2: Photo;
+  photo3: Photo;
+  photo4: Photo;
+}
+
+export interface Photo {
+  url:      string;
+  publicID: string;
+}
+
+export interface ProductDetail {
+  photos:          ProductDetailPhotos;
+  sizeID:          string;
+  colorID:         string;
+  discount:        number;
+  couponID:        string | null;
+  createdAt:       string;
+  productId:       string;
+  inventoryID:     string;
+  isAvailable:     boolean;
+  discountInfo:    DiscountInfo;
+  sellingPrice:    number;
+  stockQuantity:   number;
+  productDetailId: string;
+}
+
+export interface DiscountInfo {
+  value:      number;
+  couponId:   string | null;
+  redeemBy:   number;
+  percentOff: number;
+}
+
+export interface ProductDetailPhotos {
+  photo1: Photo;
+}
+
+export interface Sizes {
+  size1: string;
+}
+/*
 export interface Sizes {
   size1: string;
   size2: string;
@@ -225,4 +301,4 @@ export interface Coupon {
 export interface AuthCoupon {
   authUser: AuthUser | null
   coupon: Coupon
-}
+}*/

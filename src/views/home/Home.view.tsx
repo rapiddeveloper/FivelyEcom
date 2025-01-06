@@ -21,8 +21,9 @@ import {
 } from 'react-native-safe-area-context';
 import {useFivelyTheme} from '../../providers/fivelyThemeProvider';
 import FivelyButton from '../../components/Input/FivelyButton';
-import ProductCard from '../../components/display/ProductCard';
-
+import ProductCard from '../../components/display/ProductCard/ProductCard.index';
+import { previewProducts } from '../../PreviewData';
+ 
 //import homeImg from '../../../assets/images/home-img.png'
 
 const statusBarHeight = ((): number => {
@@ -73,51 +74,49 @@ const HomeView: React.FC<HomeViewProps> = props => {
 
   })()*/
 
-  const banner = (()=>{
-      return (
-        <ImageBackground
-              resizeMode="cover"
-              style={[styles.banner, {height: bannerHeight}]}
-              source={require('../../../assets/images/home-img.png')}>
-              <YStack
-                gap={18}
-                alignItems="flex-start"
-                style={styles.bannerTitleContainer}>
-                <Text
-                  style={[
-                    theme.typography.largeHeadline,
-                    {color: theme.colors.white},
-                  ]}>
-                  Fashion Sale
-                </Text>
-                <FivelyButton
-                  style={{width: '84%', height: 36}}
-                  action={() => {}}>
-                  <Text
-                    style={[
-                      theme.typography.descriptiveItem,
-                      {color: theme.colors.white},
-                    ]}>
-                    CHECK
-                  </Text>
-                </FivelyButton>
-              </YStack>
-            </ImageBackground>
-      )
-  })()
+  const banner = (() => {
+    return (
+      <ImageBackground
+        resizeMode="cover"
+        style={[styles.banner, {height: bannerHeight}]}
+        source={require('../../../assets/images/home-img.png')}>
+        <YStack
+          gap={18}
+          alignItems="flex-start"
+          style={styles.bannerTitleContainer}>
+          <Text
+            style={[
+              theme.typography.largeHeadline,
+              {color: theme.colors.white},
+            ]}>
+            Fashion Sale
+          </Text>
+          <FivelyButton style={{width: '84%', height: 36}} action={() => {}}>
+            <Text
+              style={[
+                theme.typography.descriptiveItem,
+                {color: theme.colors.white},
+              ]}>
+              CHECK
+            </Text>
+          </FivelyButton>
+        </YStack>
+      </ImageBackground>
+    );
+  })();
 
   return (
     <SafeAreaProvider>
       <StatusBar
         translucent
-        backgroundColor={Platform.OS === 'android' ? "transparent" : undefined}
-         barStyle={Platform.OS === 'android' ? "light-content" : 'default'}
+        backgroundColor={Platform.OS === 'android' ? 'transparent' : undefined}
+        barStyle={Platform.OS === 'android' ? 'light-content' : 'default'}
       />
       <SafeAreaView style={styles.container} edges={[]}>
         <ScrollView style={{backgroundColor: 'blue'}}>
           <YStack gap={10} style={{height: '100%'}} justifyContent="flex-start">
             {banner}
-            <ProductCard />
+            <ProductCard product={previewProducts[0]} />
           </YStack>
         </ScrollView>
       </SafeAreaView>
