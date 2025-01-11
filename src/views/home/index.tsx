@@ -29,7 +29,14 @@ const Home: React.FC<HomeProps> = (props) => {
   console.log(products)
 
   return (
-        <HomeView />
+        <>
+         {
+          products.length > 0 ? (
+            <HomeView products={products} />
+          ):null
+         }
+        </>
+       
   )
 };
 

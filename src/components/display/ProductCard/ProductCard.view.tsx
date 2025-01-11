@@ -19,7 +19,8 @@ export enum LabelKind {
 
  
 type ProductCardViewProps = {
-  rating: string;
+  onFavorite: ()=>void
+    rating: string;
   price: string;
   oldPrice: string | undefined;
   /**
@@ -84,7 +85,7 @@ const ProductCardView = (props: ProductCardViewProps) => {
         </ImageBackground>
         <FavoriteButton
           source={require('../../../../assets/Tabbar/icons/heart-icon/inactive.png')}
-          onPress={() => {}}
+          onPress={() => {props.onFavorite()}}
           style={{position: 'absolute', bottom: -20, right: 0}}
         />
       </View>
@@ -108,7 +109,7 @@ const ProductCardView = (props: ProductCardViewProps) => {
         }
        
         <Text style={theme.typography.helper}>{brandName}</Text>
-        <Text style={theme.typography.subheads}>{title}</Text>
+        <Text numberOfLines={1} ellipsizeMode='tail' style={[theme.typography.subheads]}>{title}</Text>
         <XStack gap={4}>
           <Text
             style={[
@@ -144,7 +145,7 @@ export default ProductCardView;
 const styles = StyleSheet.create({
   container: {
     width: 148,
-    backgroundColor: 'yellow',
+   // backgroundColor: 'yellow',
     borderTopRightRadius: 8,
     borderTopLeftRadius: 8,
   },

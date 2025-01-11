@@ -28,7 +28,7 @@ import {
 } from 'react-native/Libraries/NewAppScreen';
 import MainTabView from './src/components/navigation/AppRootStack';
 import {NavigationContainer} from '@react-navigation/native';
-import HomeStack from './src/components/navigation/Home';
+import HomeStack from './src/components/navigation/HomeStack';
 import {MyTheme} from './src/theme/fively';
 import {lightTheme} from './src/theme/lightTheme';
 import {
@@ -38,8 +38,8 @@ import {
 import Login from './src/views/login';
 import {MainStackParamList} from './src/@types/Navigation';
 import ForgotPassword from './src/views/forgotpassword';
-import { useAccountStore } from './src/stores/AccountStore';
-import { useShallow } from 'zustand/shallow';
+import {useAccountStore} from './src/stores/AccountStore';
+import {useShallow} from 'zustand/shallow';
 
 type SectionProps = PropsWithChildren<{
   title: string;
@@ -77,39 +77,41 @@ function App(): React.JSX.Element {
   const {theme} = useFivelyTheme();
   const isDarkMode = useColorScheme() === 'dark';
 
-  const {profile, loadProfile} = useAccountStore(useShallow((store)=>({
-    loadProfile: store.loadProfile,
-    profile: store.profile
-   // isSignedIn: store.isSignedIn
-  })))
+  const {profile, loadProfile} = useAccountStore(
+    useShallow(store => ({
+      loadProfile: store.loadProfile,
+      profile: store.profile,
+      // isSignedIn: store.isSignedIn
+    })),
+  );
 
-  const isSignedIn = (()=>{
-    return profile !== null
-  })()
+  const isSignedIn = (() => {
+    return profile !== null;
+  })();
 
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.darker : theme.colors.background,
   };
 
   useEffect(() => {
-    (async ()=>{
-       loadProfile()
-    })()
+    (async () => {
+      loadProfile();
+    })();
   }, []);
 
-  console.log(profile)
+  console.log(profile);
 
   return (
     <NavigationContainer theme={MyTheme}>
       <FivelyThemeProvider theme={lightTheme}>
-        <SafeAreaView style={[backgroundStyle, {flex: 1}]} >
+        <SafeAreaView style={[backgroundStyle, {flex: 1}]}>
           <StatusBar
             barStyle={isDarkMode ? 'light-content' : 'dark-content'}
             backgroundColor={backgroundStyle.backgroundColor}
           />
 
           <NavigationStack.Navigator
-            initialRouteName={isSignedIn ? "MainTabView" : "Login"}
+            initialRouteName={isSignedIn ? 'MainTabView' : 'Login'}
             screenOptions={{headerShown: false}}>
             {isSignedIn ? (
               <NavigationStack.Screen

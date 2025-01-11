@@ -1,5 +1,5 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import HomeStack from './Home';
+import HomeStack from './HomeStack';
 import {FivelyTab, MainTabsParamList} from '../../@types/Navigation';
 import Shop from './Shop';
 import Bag from './Bag';
@@ -23,13 +23,13 @@ function MyTabBar({state, descriptors, navigation}: any) {
     <XStack
       gap={10}
       style={{
-       backgroundColor: 'green',
-      borderTopLeftRadius: 20,
-      borderTopRightRadius: 20,
+        backgroundColor: 'white',
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
         paddingInline: 26,
         paddingTop: 8,
         position: 'absolute',
-        bottom: 0
+        bottom: 0,
       }}>
       {state.routes.map((route: any, index: any) => {
         const {options} = descriptors[route.key];
@@ -71,7 +71,9 @@ function MyTabBar({state, descriptors, navigation}: any) {
             onPress={onPress}
             onLongPress={onLongPress}
             style={{flex: 1}}>
-            <YStack style={{backgroundColor: theme.colors.sale}} gap={2}>
+            <YStack
+              // style={{backgroundColor: theme.colors.sale}}
+              gap={2}>
               {/* <Image  source={require(imgPathForLabel(label))} style={{width: 30, aspectRatio: 1.0}}/> */}
               <Image
                 source={imgPathForLabel(label)}
@@ -124,30 +126,27 @@ const imgPathForLabel = (label: string): ImageSourcePropType => {
 function MainTabView(): React.JSX.Element {
   return (
     // <View style={{flex: 1, backgroundColor: 'transparent', borderTopRightRadius: 20}}>
-        <MainTabs.Navigator
-      
+    <MainTabs.Navigator
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
           borderTopRightRadius: 50,
           borderTopLeftRadius: 50,
           backgroundColor: 'yellow',
-          position: 'absolute'
-        }
+          position: 'absolute',
+        },
       }}
-      initialRouteName="HomeStack"
+      initialRouteName="Home"
       tabBar={props => {
-        return <MyTabBar {...props} />
-      }}
-      >
-      <MainTabs.Screen name="HomeStack" component={HomeStack} />
+        return <MyTabBar {...props} />;
+      }}>
+      <MainTabs.Screen name="Home" component={HomeStack} />
       <MainTabs.Screen name="Shop" component={Shop} />
       <MainTabs.Screen name="Bag" component={Bag} />
       <MainTabs.Screen name="Favorites" component={Favorites} />
       <MainTabs.Screen name="Profile" component={Profile} />
     </MainTabs.Navigator>
     // </View>
-   
   );
 }
 

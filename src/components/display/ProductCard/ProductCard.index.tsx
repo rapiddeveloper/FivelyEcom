@@ -12,11 +12,15 @@ export default function ProductCard(props: ProductCardProps) {
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null)
 
   const {product} = props
+ 
   const selectedVariant = (()=>{
     return product.productDetails.find((variant)=> variant.productDetailId === selectedVariantId)
   })()
 
-  console.log(product)
+
+  const handleFavorite = ()=>{
+
+  }
   
 
   useEffect(()=>{
@@ -28,6 +32,7 @@ export default function ProductCard(props: ProductCardProps) {
 
   return selectedVariant && (
     <ProductCardView
+      onFavorite={()=> handleFavorite()}
       rating={product.avgRating ? String(product.avgRating) : ''}
       price={displayPrice(selectedVariant)}
       oldPrice={selectedVariant.discountInfo.couponId ? displayOldPrice(selectedVariant) : undefined}
@@ -55,8 +60,9 @@ const displayOldPrice = (product: ProductDetail): string => {
   };
 
   const displayDiscount = (product: ProductDetail): string => {
-    return new Intl.NumberFormat('en-US', {
+    return '-' + new Intl.NumberFormat('en-US', {
       style: 'percent',
+       
       //percent: ''
     }).format(product.discountInfo.percentOff * 0.01);
   };

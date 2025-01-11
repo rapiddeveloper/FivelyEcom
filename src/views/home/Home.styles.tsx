@@ -10,8 +10,9 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: 'yellow',
+   // backgroundColor: 'yellow',
     width: '100%',
+   // paddingBottom: 48
   },
 });
 

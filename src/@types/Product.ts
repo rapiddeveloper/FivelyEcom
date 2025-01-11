@@ -19,7 +19,7 @@ export type Product = {
   sizes:          Sizes;
   photos:         ProductPhotos;
   accessories:    Accessories;
-  productID:      string;
+  productId:      string;
   isPublished:    boolean;
   reviewCount:    number;
   fts:            string;

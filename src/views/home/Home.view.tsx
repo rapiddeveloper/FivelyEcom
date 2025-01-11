@@ -22,8 +22,9 @@ import {
 import {useFivelyTheme} from '../../providers/fivelyThemeProvider';
 import FivelyButton from '../../components/Input/FivelyButton';
 import ProductCard from '../../components/display/ProductCard/ProductCard.index';
-import { previewProducts } from '../../PreviewData';
- 
+import {previewProducts} from '../../PreviewData';
+import ProductsCarousel from '../../components/display/ProductsCarousel';
+
 //import homeImg from '../../../assets/images/home-img.png'
 
 const statusBarHeight = ((): number => {
@@ -97,7 +98,7 @@ const HomeView: React.FC<HomeViewProps> = props => {
                 theme.typography.descriptiveItem,
                 {color: theme.colors.white},
               ]}>
-              CHECK
+              Check
             </Text>
           </FivelyButton>
         </YStack>
@@ -113,10 +114,28 @@ const HomeView: React.FC<HomeViewProps> = props => {
         barStyle={Platform.OS === 'android' ? 'light-content' : 'default'}
       />
       <SafeAreaView style={styles.container} edges={[]}>
-        <ScrollView style={{backgroundColor: 'blue'}}>
-          <YStack gap={10} style={{height: '100%'}} justifyContent="flex-start">
+        <ScrollView
+          contentContainerStyle={{paddingBlockEnd: 60}}
+        //style={{backgroundColor: 'blue'}}
+        >
+          <YStack gap={32} style={{height: '100%'}} justifyContent="flex-start">
             {banner}
-            <ProductCard product={previewProducts[0]} />
+            {/* <ProductCard product={props.products[0]} /> */}
+            <ProductsCarousel
+              theme={theme}
+              onViewAll={() => {}}
+              heading={'sale'}
+              subhead="Super summer sale"
+              products={props.products.slice(undefined, 5)}
+            />
+
+            <ProductsCarousel
+              theme={theme}
+              onViewAll={() => {}}
+              heading={'new'}
+              subhead="you've never seen it before!"
+              products={props.products.slice(5, 9)}
+            />
           </YStack>
         </ScrollView>
       </SafeAreaView>
