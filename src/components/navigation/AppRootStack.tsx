@@ -2,7 +2,7 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import HomeStack from './HomeStack';
 import {FivelyTab, MainTabsParamList} from '../../@types/Navigation';
 import Shop from './ShopStack';
-import Bag from './Bag';
+import Bag from './BagStack';
 import Favorites from './Favorites';
 import Profile from './Profile';
 import {useLinkBuilder, useTheme} from '@react-navigation/native';
@@ -12,6 +12,7 @@ import {PlatformPressable} from '@react-navigation/elements';
 import {XStack, YStack} from '../layout/stacks';
 import {useFivelyTheme} from '../../providers/fivelyThemeProvider';
 import ShopStack from './ShopStack';
+import BagStack from './BagStack';
 
 const MainTabs = createBottomTabNavigator<MainTabsParamList>();
 
@@ -143,7 +144,7 @@ function MainTabView(): React.JSX.Element {
       }}>
       <MainTabs.Screen name="Home" component={HomeStack} />
       <MainTabs.Screen name="ShopStack" component={ShopStack} />
-      <MainTabs.Screen name="Bag" component={Bag} />
+      <MainTabs.Screen name="Bag" component={BagStack} />
       <MainTabs.Screen name="Favorites" component={Favorites} />
       <MainTabs.Screen name="Profile" component={Profile} />
     </MainTabs.Navigator>

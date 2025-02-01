@@ -19,7 +19,7 @@ function HomeStack(): React.JSX.Element {
         headerShown: true
       }} name="Details" component={Details} />
       <Stack.Screen options={{
-        headerShown: true
+        headerShown: false
       }} name="Home" component={Home} />
     </Stack.Navigator>
   );
