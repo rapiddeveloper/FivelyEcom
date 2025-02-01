@@ -1,5 +1,5 @@
-import { KeyConversionStrategy, RequestMethod } from "../RequestMethod"
-
+import { KeyConversionStrategy, RequestMethod } from "../lib/network/RequestMethod"
+ 
 export type RequestConfig = {
     method: RequestMethod
     headers: HeadersInit_

@@ -189,6 +189,34 @@ class ProductsAPIService extends HTTPClient {
        return [null, result.error]
        
     }
+
+    async getProducts2(): Promise<[Product[] | null, Error | null]> {
+       
+       const baseUrl = "https://drqpobiziyoxsgfjvela.supabase.co"
+       const enpointUrl = new URL(`${baseUrl}/rest/v1/product`)
+
+       const headers: {[k: string]: any} = {
+           "apikey": AuthenticationController.supabaseAPIKey
+       }
+
+       //const params: {[k: string]: string} = {}
+
+
+        
+       
+       const response = await fetch(enpointUrl, {
+        headers, 
+        method: 'GET'
+       })
+       
+       if (response.ok) {
+         let data =  await response.json() as Product[]
+         console.log(data)
+         return [data as Product[], null]
+       } 
+       return [ null, new Error("Unexpected Error occured")]
+       
+    }
 }
 
 const productsAPIService = ProductsAPIService.shared

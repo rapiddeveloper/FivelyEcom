@@ -86,7 +86,7 @@ function App(): React.JSX.Element {
   );
 
   const isSignedIn = (() => {
-    return profile !== null;
+    return true //profile !== null;
   })();
 
   const backgroundStyle = {
@@ -99,8 +99,7 @@ function App(): React.JSX.Element {
     })();
   }, []);
 
-  console.log(profile);
-
+  
   return (
     <NavigationContainer theme={MyTheme}>
       <FivelyThemeProvider theme={lightTheme}>

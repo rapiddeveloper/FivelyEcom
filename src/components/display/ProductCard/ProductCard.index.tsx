@@ -1,10 +1,12 @@
-import {View, Text} from 'react-native';
+import {View, Text, StyleProp, ViewStyle} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import ProductCardView, { LabelKind } from './ProductCard.view';
 import {Product, ProductDetail} from '../../../@types/Product';
+import { StyleProps } from 'react-native-reanimated';
 
 type ProductCardProps = {
-  product: Product;
+  product: Product
+  style?: StyleProp<ViewStyle>
 };
 
 export default function ProductCard(props: ProductCardProps) {
@@ -32,6 +34,7 @@ export default function ProductCard(props: ProductCardProps) {
 
   return selectedVariant && (
     <ProductCardView
+      style={props.style}
       onFavorite={()=> handleFavorite()}
       rating={product.avgRating ? String(product.avgRating) : ''}
       price={displayPrice(selectedVariant)}

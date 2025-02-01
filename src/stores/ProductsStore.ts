@@ -10,7 +10,12 @@ type ProductStore = {
 
 export const useProductStore = create<ProductStore>((set, get)=>({
     products: [],
+
+    
     loadProducts: async () => {
+    //    const [product, loadError] = await productsAPIService.getProducts2()
+    //    console.log(product)
+       
        const [products, loadError] = await productsAPIService.getProducts()
        if (loadError) {
         throw loadError

@@ -5,8 +5,12 @@ import { HomeProps } from './Home.types';
 import HomeView from './Home.view';
 import { useProductStore } from '../../stores/ProductsStore';
 import { useShallow } from 'zustand/shallow';
+import { useNavigation } from '@react-navigation/native';
+import { HomeStackScreenProps } from '../../@types/Navigation';
 
 const Home: React.FC<HomeProps> = (props) => {
+
+  const navigation = useNavigation<HomeStackScreenProps<'Details'>['navigation']>()
 
   const {products, loadProducts} = useProductStore(useShallow((store)=>({
     products: store.products,
@@ -26,13 +30,17 @@ const Home: React.FC<HomeProps> = (props) => {
       }
   }
 
-  console.log(products)
+  const handleProductClick = ()=>{
+    navigation.push('Details')
+  }
+
+ // console.log(products)
 
   return (
         <>
          {
           products.length > 0 ? (
-            <HomeView products={products} />
+            <HomeView onProductClick={handleProductClick} products={products} />
           ):null
          }
         </>

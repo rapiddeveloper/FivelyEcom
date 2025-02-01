@@ -1,7 +1,7 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import HomeStack from './HomeStack';
 import {FivelyTab, MainTabsParamList} from '../../@types/Navigation';
-import Shop from './Shop';
+import Shop from './ShopStack';
 import Bag from './Bag';
 import Favorites from './Favorites';
 import Profile from './Profile';
@@ -11,6 +11,7 @@ import {Image, ImageSourcePropType, Text, View} from 'react-native';
 import {PlatformPressable} from '@react-navigation/elements';
 import {XStack, YStack} from '../layout/stacks';
 import {useFivelyTheme} from '../../providers/fivelyThemeProvider';
+import ShopStack from './ShopStack';
 
 const MainTabs = createBottomTabNavigator<MainTabsParamList>();
 
@@ -141,7 +142,7 @@ function MainTabView(): React.JSX.Element {
         return <MyTabBar {...props} />;
       }}>
       <MainTabs.Screen name="Home" component={HomeStack} />
-      <MainTabs.Screen name="Shop" component={Shop} />
+      <MainTabs.Screen name="ShopStack" component={ShopStack} />
       <MainTabs.Screen name="Bag" component={Bag} />
       <MainTabs.Screen name="Favorites" component={Favorites} />
       <MainTabs.Screen name="Profile" component={Profile} />

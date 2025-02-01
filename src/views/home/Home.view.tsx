@@ -105,7 +105,7 @@ const HomeView: React.FC<HomeViewProps> = props => {
       </ImageBackground>
     );
   })();
-
+  
   return (
     <SafeAreaProvider>
       <StatusBar
@@ -123,7 +123,7 @@ const HomeView: React.FC<HomeViewProps> = props => {
             {/* <ProductCard product={props.products[0]} /> */}
             <ProductsCarousel
               theme={theme}
-              onViewAll={() => {}}
+              onViewAll={() => {props.onProductClick()}}
               heading={'sale'}
               subhead="Super summer sale"
               products={props.products.slice(undefined, 5)}

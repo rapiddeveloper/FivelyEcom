@@ -2,9 +2,11 @@ import {
   Image,
   ImageBackground,
   ImageSourcePropType,
+  StyleProp,
   StyleSheet,
   Text,
   View,
+  ViewStyle,
 } from 'react-native';
 import React from 'react';
 import {XStack, YStack} from '../../layout/stacks';
@@ -23,6 +25,7 @@ type ProductCardViewProps = {
     rating: string;
   price: string;
   oldPrice: string | undefined;
+  style?: StyleProp<ViewStyle>
   /**
    * indicates whether product is on sale or new
    */
@@ -57,8 +60,9 @@ const ProductCardView = (props: ProductCardViewProps) => {
   const brandName = props.brandName; //'brandName'
   const title = props.title; //'title'
 
+ 
   return (
-    <YStack gap={5} style={styles.container}>
+    <YStack gap={5} style={[styles.container, props.style]}>
       <View
         style={{
           backgroundColor: '#C4C4C4',
