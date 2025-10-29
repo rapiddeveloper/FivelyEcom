@@ -13,6 +13,12 @@ import {XStack, YStack} from '../layout/stacks';
 import {useFivelyTheme} from '../../providers/fivelyThemeProvider';
 import ShopStack from './ShopStack';
 import BagStack from './BagStack';
+import HomeIcon from '../../../assets/icons/HomeIcon';
+import BagIcon from '../../../assets/icons/BagIcon';
+import { FivelyTheme } from '../../@types/FivelyTheme';
+
+
+
 
 const MainTabs = createBottomTabNavigator<MainTabsParamList>();
 
@@ -73,26 +79,7 @@ function MyTabBar({state, descriptors, navigation}: any) {
             onPress={onPress}
             onLongPress={onLongPress}
             style={{flex: 1}}>
-            <YStack
-              // style={{backgroundColor: theme.colors.sale}}
-              gap={2}>
-              {/* <Image  source={require(imgPathForLabel(label))} style={{width: 30, aspectRatio: 1.0}}/> */}
-              <Image
-                source={imgPathForLabel(label)}
-                style={{width: 30, aspectRatio: 1.0}}
-              />
-
-              <Text
-                style={[
-                  {
-                    textAlign: 'center',
-                  },
-                  theme.typography.helper,
-                  {fontSize: 10},
-                ]}>
-                {label}
-              </Text>
-            </YStack>
+              <TabItem theme={theme} isFocused={isFocused} label={label} />
           </PlatformPressable>
         );
       })}
@@ -150,6 +137,49 @@ function MainTabView(): React.JSX.Element {
     </MainTabs.Navigator>
     // </View>
   );
+}
+
+type TabItemProps = {
+  label: string
+  isFocused: boolean
+  theme: FivelyTheme
+}
+const TabItem = (props: TabItemProps)=>{
+
+  const {isFocused, theme, label} = props
+
+  return (
+  <YStack
+  // style={{backgroundColor: theme.colors.sale}}
+  gap={2}>
+    {
+      label === "Home" ? (
+        <HomeIcon style={{width: 30, aspectRatio: 1}} color={isFocused ? theme.colors.sale: theme.colors.gray} />
+
+        ): label === "Bag" ? (
+            <BagIcon style={{width: 30, aspectRatio: 1}} color={isFocused ? theme.colors.sale: theme.colors.gray} />
+        ) : (
+          <Image
+          source={imgPathForLabel(label)}
+          style={{width: 30, aspectRatio: 1.0}}
+        />
+        )
+      
+    }
+ 
+
+  <Text
+    style={[
+      {
+        textAlign: 'center',
+      },
+      theme.typography.helper,
+      {fontSize: 10},
+    ]}>
+    {label}
+  </Text>
+</YStack>
+  )
 }
 
 export default MainTabView;

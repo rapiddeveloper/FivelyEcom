@@ -1,6 +1,7 @@
 /**
  * @format
  */
+import './gesture-handler';
 
 if (__DEV__) {
     require("./ReactotronConfig");
