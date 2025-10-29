@@ -26,7 +26,7 @@ import {
   LearnMoreLinks,
   ReloadInstructions,
 } from 'react-native/Libraries/NewAppScreen';
-import MainTabView from './src/components/navigation/AppRootStack';
+import  { ContentView } from './src/components/navigation/AppRootStack';
 import {NavigationContainer} from '@react-navigation/native';
 import HomeStack from './src/components/navigation/HomeStack';
 import {MyTheme} from './src/theme/fively';
@@ -110,12 +110,12 @@ function App(): React.JSX.Element {
           />
 
           <NavigationStack.Navigator
-            initialRouteName={isSignedIn ? 'MainTabView' : 'Login'}
+            initialRouteName={isSignedIn ? 'ContentView' : 'Login'}
             screenOptions={{headerShown: false}}>
             {isSignedIn ? (
               <NavigationStack.Screen
-                name="MainTabView"
-                component={MainTabView}
+                name="ContentView"
+                component={ContentView}
               />
             ) : (
               <>

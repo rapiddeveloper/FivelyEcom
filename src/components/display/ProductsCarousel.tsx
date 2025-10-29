@@ -12,6 +12,7 @@ type ProductsCarouselProps = {
     subhead: string 
     theme: FivelyTheme
     onViewAll: ()=>void
+    onProductClick: (productId: string)=>void
 }
 
  function ProductsCarousel(props: ProductsCarouselProps) {
@@ -43,7 +44,9 @@ type ProductsCarouselProps = {
         <ScrollView showsHorizontalScrollIndicator={false}  horizontal style={{width: "100%"}} contentContainerStyle={{ columnGap: 17,   paddingInline: 17}} >
             {
                props.products.map(product => (
-                <ProductCard key={product.productId} product={product} />
+                <Pressable key={product.productId} onPress={()=>props.onProductClick(product.productId)}>
+                    <ProductCard  product={product} />
+                </Pressable>
                ))
             }
         </ScrollView>

@@ -122,14 +122,16 @@ const HomeView: React.FC<HomeViewProps> = props => {
             {banner}
             {/* <ProductCard product={props.products[0]} /> */}
             <ProductsCarousel
+              onProductClick={props.onProductClick}
               theme={theme}
-              onViewAll={() => {props.onProductClick()}}
+              onViewAll={()=>{}}
               heading={'sale'}
               subhead="Super summer sale"
               products={props.products.slice(undefined, 5)}
             />
 
             <ProductsCarousel
+              onProductClick={props.onProductClick}
               theme={theme}
               onViewAll={() => {}}
               heading={'new'}

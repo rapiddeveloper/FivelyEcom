@@ -1,6 +1,6 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import HomeStack from './HomeStack';
-import {FivelyTab, MainTabsParamList} from '../../@types/Navigation';
+import {ContentViewStackParamList, FivelyTab, MainTabsParamList} from '../../@types/Navigation';
 import Shop from './ShopStack';
 import Bag from './BagStack';
 import Favorites from './Favorites';
@@ -16,6 +16,8 @@ import BagStack from './BagStack';
 import HomeIcon from '../../../assets/icons/HomeIcon';
 import BagIcon from '../../../assets/icons/BagIcon';
 import { FivelyTheme } from '../../@types/FivelyTheme';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Details from '../../views/details';
 
 
 
@@ -112,7 +114,7 @@ const imgPathForLabel = (label: string): ImageSourcePropType => {
   }
 };
 
-function MainTabView(): React.JSX.Element {
+export function MainTabView(): React.JSX.Element {
   return (
     // <View style={{flex: 1, backgroundColor: 'transparent', borderTopRightRadius: 20}}>
     <MainTabs.Navigator
@@ -125,11 +127,11 @@ function MainTabView(): React.JSX.Element {
           position: 'absolute',
         },
       }}
-      initialRouteName="Home"
+      initialRouteName="HomeStack"
       tabBar={props => {
         return <MyTabBar {...props} />;
       }}>
-      <MainTabs.Screen name="Home" component={HomeStack} />
+      <MainTabs.Screen name="HomeStack" component={HomeStack} />
       <MainTabs.Screen name="ShopStack" component={ShopStack} />
       <MainTabs.Screen name="Bag" component={BagStack} />
       <MainTabs.Screen name="Favorites" component={Favorites} />
@@ -182,4 +184,14 @@ const TabItem = (props: TabItemProps)=>{
   )
 }
 
-export default MainTabView;
+const NavigationStack = createNativeStackNavigator<ContentViewStackParamList>()
+
+ export function ContentView(): React.JSX.Element {
+  
+    return (
+       <NavigationStack.Navigator>
+         <NavigationStack.Screen name="MainTabView" component={MainTabView} />
+         <NavigationStack.Screen  options={{presentation: 'fullScreenModal'}}  name="Details" component={Details} />
+       </NavigationStack.Navigator>
+    )
+ }

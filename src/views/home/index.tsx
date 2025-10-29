@@ -6,11 +6,12 @@ import HomeView from './Home.view';
 import { useProductStore } from '../../stores/ProductsStore';
 import { useShallow } from 'zustand/shallow';
 import { useNavigation } from '@react-navigation/native';
-import { HomeStackScreenProps } from '../../@types/Navigation';
+import { ContentViewStackScreenProps, HomeStackScreenProps } from '../../@types/Navigation';
 
 const Home: React.FC<HomeProps> = (props) => {
 
-  const navigation = useNavigation<HomeStackScreenProps<'Details'>['navigation']>()
+  // const navigation = useNavigation<HomeStackScreenProps<'Details'>['navigation']>()
+     const navigation = useNavigation<ContentViewStackScreenProps<'Details'>['navigation']>()
 
   const {products, loadProducts} = useProductStore(useShallow((store)=>({
     products: store.products,
@@ -30,8 +31,11 @@ const Home: React.FC<HomeProps> = (props) => {
       }
   }
 
-  const handleProductClick = ()=>{
-    navigation.push('Details')
+  const handleProductClick = (productId: string)=>{
+    console.log("product clicked")
+    navigation.push('Details', {
+      productId
+    })
   }
 
  // console.log(products)

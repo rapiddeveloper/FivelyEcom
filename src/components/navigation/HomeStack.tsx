@@ -6,18 +6,18 @@ import { HomeStackParamList } from '../../@types/Navigation';
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 
-const Details = ()=> {
-  return (
-    <Text>Details</Text>
-  )
-}
+// const Details = ()=> {
+//   return (
+//     <Text>Details</Text>
+//   )
+// }
 
 function HomeStack(): React.JSX.Element {
   return (
     <Stack.Navigator initialRouteName='Home'>
-       <Stack.Screen options={{
+       {/* <Stack.Screen options={{
         headerShown: true
-      }} name="Details" component={Details} />
+      }} name="Details" component={Details} /> */}
       <Stack.Screen options={{
         headerShown: false
       }} name="Home" component={Home} />

@@ -4,5 +4,5 @@ import { Product } from "../../@types/Product";
 export interface HomeProps {};
 export interface HomeViewProps {
     products: Product[]
-    onProductClick: ()=>void
+    onProductClick: (productId: string)=>void
 };

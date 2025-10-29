@@ -8,7 +8,7 @@ export enum FivelyTab {
     Profile = "Profile"
 }
 export type MainTabsParamList = {
-    Home: undefined,
+    HomeStack: undefined,
     ShopStack: undefined,
     Bag: undefined,
     Favorites: undefined,
@@ -16,8 +16,15 @@ export type MainTabsParamList = {
 
 }
 
-export type MainStackParamList = {
+export type ContentViewStackParamList = {
     MainTabView: undefined
+    Details: {
+        productId: string
+    }
+}
+
+export type MainStackParamList = {
+    ContentView: undefined
     Login: undefined
     ForgotPassword: undefined
 }
@@ -30,3 +37,4 @@ export type HomeStackParamList = {
 //export type NavigationStackScreenProps<T extends keyof MainStackParamList> = NativeStackScreenProps<MainStackParamList, T>
 export type NavigationStackScreenProps<T extends keyof MainStackParamList> = NativeStackScreenProps<MainStackParamList, T>
 export type HomeStackScreenProps<T extends keyof HomeStackParamList> = NativeStackScreenProps<HomeStackParamList, T>
+export type ContentViewStackScreenProps<T extends keyof ContentViewStackParamList> = NativeStackScreenProps<ContentViewStackParamList, T>
